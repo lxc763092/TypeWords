@@ -91,6 +91,14 @@ defineEmits(['click'])
     }
   }
 
+  /* 触控目标最小 48×48（rem 单位，按 1px=1rem 换算约 48px） */
+  &.touch {
+    min-height: 48rem;
+    min-width: 48rem;
+    padding: 0 24rem;
+    height: auto;
+  }
+
 
   & > span {
     font-size: 16rem;

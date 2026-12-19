@@ -433,3 +433,64 @@ footer {
   justify-content: center;
   align-items: center;
 }
+
+/* ===== Android 手机 / 平板适配 ===== */
+@media (max-width: 768px) {
+  :root {
+    --space: 10rem;
+    --panel-width: 90vw;
+    --toolbar-width: 90vw;
+    --font-size-scale: 1.1;
+  }
+
+  html, body {
+    touch-action: manipulation;
+  }
+
+  /* 禁用双击缩放 */
+  * {
+    touch-action: manipulation;
+  }
+
+  .base-button {
+    min-height: 48rem;
+    min-width: 48rem;
+    height: auto;
+    padding: 0 24rem;
+    font-size: 18rem;
+  }
+
+  .base-button > span {
+    font-size: 18rem;
+  }
+
+  .practice-wrapper {
+    font-size: 15rem;
+  }
+
+  .footer {
+    .bottom {
+      padding: 2rem 8rem 8rem 8rem !important;
+    }
+  }
+}
+
+/* ===== 电视大屏适配 ===== */
+@media (min-width: 1280px) and (min-height: 720px) {
+  .tv-layout {
+    font-size: 20rem;
+  }
+
+  .tv-button {
+    min-height: 60rem;
+    min-width: 200rem;
+    font-size: 24rem;
+    padding: 0 40rem;
+  }
+
+  /* 放大滚动条，方便遥控器操作 */
+  ::-webkit-scrollbar {
+    width: 16rem;
+    height: 16rem;
+  }
+}

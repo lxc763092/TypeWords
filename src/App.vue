@@ -8,6 +8,7 @@ import {useSettingStore} from "@/stores/setting.ts";
 import {cloneDeep} from "lodash-es";
 import Backgorund from "@/components/Backgorund.vue";
 import useTheme from "@/hooks/theme.ts";
+import useDevice from "@/hooks/useDevice.ts";
 import * as localforage from "localforage";
 import SettingDialog from "@/components/dialog/SettingDialog.vue";
 import ArticleContentDialog from "@/components/dialog/ArticleContentDialog.vue";
@@ -72,10 +73,11 @@ async function init() {
 onMounted(() => {
   init()
 
-  if (/Mobi|Android|iPhone/i.test(navigator.userAgent)) {
-    // 当前设备是移动设备
-    console.log('当前设备是移动设备')
-    // router.replace('/mobile')
+  const device = useDevice()
+  if (device.isTV) {
+    router.replace('/tv')
+  } else if (device.isMobile || device.isTablet) {
+    router.replace('/mobile')
   }
 })
 </script>

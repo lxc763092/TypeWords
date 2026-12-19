@@ -1,0 +1,24 @@
+{
+  "name": "Typing Word",
+  "short_name": "Typing Word",
+  "description": "可在网页上使用的背单词软件",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#E6E8EB",
+  "theme_color": "#4B5563",
+  "icons": [
+    {
+      "src": "./logo.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
