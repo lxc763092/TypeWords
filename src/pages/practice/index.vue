@@ -1,7 +1,7 @@
 <script setup lang="ts">
 
 import Toolbar from "@/components/toolbar/index.vue"
-import {onMounted, onUnmounted, watch} from "vue";
+import {onMounted, onUnmounted, watch, computed} from "vue";
 import {usePracticeStore} from "@/stores/practice.ts";
 import Footer from "@/pages/practice/Footer.vue";
 import {useBaseStore} from "@/stores/base.ts";
@@ -19,11 +19,14 @@ import {useStartKeyboardEventListener} from "@/hooks/event.ts";
 import useTheme from "@/hooks/theme.ts";
 import RightTopBar from "@/components/RightTopBar.vue";
 import Logo from "@/components/Logo.vue";
+import useDevice from "@/hooks/useDevice.ts";
 
 const practiceStore = usePracticeStore()
 const store = useBaseStore()
 const settingStore = useSettingStore()
 const runtimeStore = useRuntimeStore()
+const device = useDevice()
+const isTV = computed(() => device.isTV)
 const {toggleTheme} = useTheme()
 const practiceRef: any = $ref()
 
@@ -142,12 +145,21 @@ useStartKeyboardEventListener()
 </script>
 <template>
   <div class="practice-wrapper">
-    <Logo/>
-    <Toolbar/>
-    <!--    <BaseButton @click="test">test</BaseButton>-->
-    <PracticeArticle ref="practiceRef" v-if="store.isArticle"/>
-    <PracticeWord ref="practiceRef" v-else/>
-    <Footer/>
+    <div v-if="isTV" class="tv-practice-wrapper">
+      <Logo/>
+      <Toolbar/>
+      <PracticeArticle ref="practiceRef" v-if="store.isArticle"/>
+      <PracticeWord ref="practiceRef" v-else/>
+      <Footer/>
+    </div>
+    <div v-else>
+      <Logo/>
+      <Toolbar/>
+      <!--    <BaseButton @click="test">test</BaseButton>-->
+      <PracticeArticle ref="practiceRef" v-if="store.isArticle"/>
+      <PracticeWord ref="practiceRef" v-else/>
+      <Footer/>
+    </div>
   </div>
   <RightTopBar/>
   <DictModal/>
@@ -167,6 +179,41 @@ useStartKeyboardEventListener()
   transform: translateX(var(--practice-wrapper-translateX));
 
 
+}
+
+/* 电视练习页：放大字体、遥控器友好 */
+.tv-practice-wrapper {
+  font-size: 22rem;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4rem 8rem;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.tv-practice-wrapper .word {
+  font-size: 80rem !important;
+}
+
+.tv-practice-wrapper .translate {
+  font-size: 36rem !important;
+  opacity: 1 !important;
+}
+
+.tv-practice-wrapper .base-button {
+  min-height: 60rem;
+  min-width: 200rem;
+  font-size: 24rem;
+  height: auto;
+}
+
+.tv-practice-wrapper .toolbar,
+.tv-practice-wrapper .right-top-bar,
+.tv-practice-wrapper .footer {
+  display: none !important;
 }
 
 </style>
