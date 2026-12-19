@@ -1,0 +1,22 @@
+services:
+  typewords:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile
+    container_name: typewords
+    restart: unless-stopped
+    ports:
+      - "3001:80"
+    # 健康检查：容器内 nginx 响应即表示服务可用
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    networks:
+      - typewords-net
+
+networks:
+  typewords-net:
+    driver: bridge
