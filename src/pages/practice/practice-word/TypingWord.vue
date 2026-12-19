@@ -56,6 +56,32 @@ let data = $ref({
   wrongWords: [],
 })
 
+let touchStartX = 0
+let touchStartY = 0
+
+function onTouchStart(e: TouchEvent) {
+  touchStartX = e.changedTouches[0].clientX
+  touchStartY = e.changedTouches[0].clientY
+}
+
+function onTouchEnd(e: TouchEvent) {
+  if (data.words.length === 0) return
+  const touchEndX = e.changedTouches[0].clientX
+  const touchEndY = e.changedTouches[0].clientY
+  const deltaX = touchEndX - touchStartX
+  const deltaY = touchEndY - touchStartY
+  // 只响应横向滑动，且滑动距离足够，避免误触
+  if (Math.abs(deltaX) > 60 && Math.abs(deltaX) > Math.abs(deltaY) * 1.5) {
+    if (deltaX > 0) {
+      // 向右滑：上一个单词
+      prev()
+    } else {
+      // 向左滑：下一个单词
+      next(false)
+    }
+  }
+}
+
 let stat = cloneDeep(DefaultDisplayStatistics)
 let showSortOption = $ref(false)
 useWindowClick(() => showSortOption = false)
@@ -238,7 +264,9 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="practice-word">
+  <div class="practice-word"
+       @touchstart="onTouchStart"
+       @touchend="onTouchEnd">
     <div class="near-word" v-if="settingStore.showNearWord">
       <div class="prev"
            @click="prev"
