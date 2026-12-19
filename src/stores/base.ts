@@ -6,7 +6,7 @@ import {useRuntimeStore} from "@/stores/runtime.ts";
 import * as localforage from "localforage";
 import {nanoid} from "nanoid";
 import {SAVE_DICT_KEY, SAVE_SETTING_KEY} from "@/utils/const.ts";
-import {checkAndUpgradeSaveDict} from "@/utils";
+import {checkAndUpgradeSaveDict, shakeCommonDict} from "@/utils";
 
 export interface BaseState {
   myDictList: Dict[],
