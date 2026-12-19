@@ -6,10 +6,9 @@ services:
     container_name: typewords
     restart: unless-stopped
     ports:
-      - "3001:80"
-    # 健康检查：容器内 nginx 响应即表示服务可用
+      - "3001:8000"
     healthcheck:
-      test: ["CMD", "wget", "--spider", "-q", "http://localhost/"]
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/')"]
       interval: 30s
       timeout: 5s
       retries: 3
