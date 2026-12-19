@@ -2359,6 +2359,38 @@ const enArticle: DictResource[] = [
   }
 ]
 
+// 英语字母与国际音标
+const enAlphabet: DictResource[] = [
+  {
+    id: 'en_alphabet_ipa',
+    name: '英语字母及音标',
+    description: 'A-Z 26 个字母名称及国际音标（美/英）',
+    category: '英语学习',
+    tags: ['基础', '发音'],
+    url: 'alphabet-ipa.json',
+    length: 26,
+    translateLanguage: 'common',
+    language: 'en',
+    type: DictType.word
+  },
+]
+
+// 汉语拼音
+const zhPinyin: DictResource[] = [
+  {
+    id: 'zh_pinyin',
+    name: '汉语拼音',
+    description: '声母、韵母及四声调拼音',
+    category: '汉语学习',
+    tags: ['基础', '拼音', '发音'],
+    url: 'pinyin.json',
+    length: 47,
+    translateLanguage: 'zh-CN',
+    language: 'zh',
+    type: DictType.word
+  },
+]
+
 export const dictionaryResources: DictResource[] = [
   ...chinaExam,
   ...internationalExam,
@@ -2367,4 +2399,6 @@ export const dictionaryResources: DictResource[] = [
   ...japaneseExam,
   ...germanExam,
   ...enArticle,
+  ...enAlphabet,
+  ...zhPinyin,
 ]

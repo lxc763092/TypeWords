@@ -21,6 +21,7 @@ import WordList from "@/components/list/WordList.vue";
 import Empty from "@/components/Empty.vue";
 import MiniDialog from "@/components/dialog/MiniDialog.vue";
 import BaseButton from "@/components/BaseButton.vue";
+import PronounceDialog from "@/components/dialog/PronounceDialog.vue";
 
 interface IProps {
   words: Word[],
@@ -55,6 +56,7 @@ let data = $ref({
   words: props.words,
   wrongWords: [],
 })
+let showPronounce = $ref(false)
 
 let touchStartX = 0
 let touchStartY = 0
@@ -304,7 +306,19 @@ onUnmounted(() => {
           @toggle-collect="toggleWordCollect(word)"
           @skip="next(false)"
       />
+      <BaseButton
+          class="pronounce-btn"
+          @click="showPronounce = true"
+          title="发音练习（Web Speech API 评分）"
+      >
+        <Icon class="arrow" icon="bi:mic-fill" width="22"/>
+      </BaseButton>
     </div>
+
+    <PronounceDialog
+        v-model="showPronounce"
+        :word="word"
+    />
 
     <Teleport to="body">
       <div class="word-panel-wrapper">

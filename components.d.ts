@@ -51,6 +51,7 @@ declare module 'vue' {
     Logo: typeof import('./src/components/Logo.vue')['default']
     MiniDialog: typeof import('./src/components/dialog/MiniDialog.vue')['default']
     PopConfirm: typeof import('./src/components/PopConfirm.vue')['default']
+    PronounceDialog: typeof import('./src/components/dialog/PronounceDialog.vue')['default']
     RepeatSetting: typeof import('./src/components/toolbar/RepeatSetting.vue')['default']
     RightTopBar: typeof import('./src/components/RightTopBar.vue')['default']
     Ring: typeof import('./src/components/Ring.vue')['default']
